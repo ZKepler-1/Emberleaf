@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "emberleaf",
+  "version": "${version}",
+  "name": "Emberleaf",
+  "description": "Breathe life into Minecraft 26.3. Pay zero FPS. Zero-allocation Vanilla+ ambience: falling leaves, wind, embers, fireflies, and weather micro-life.",
+  "authors": [
+    "Voidetas"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/emberleaf",
+    "sources": "https://github.com/ZKepler-1/Emberleaf",
+    "issues": "https://github.com/ZKepler-1/Emberleaf/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/emberleaf/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.emberleaf.fabric.EmberleafFabricClient"
+    ],
+    "modmenu": [
+      "dev.emberleaf.fabric.compat.EmberleafModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "emberleaf.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.168.0"
+  },
+  "suggests": {
+    "ferrum": ">=1.0.0",
+    "sodium": ">=0.9.4",
+    "iris": ">=1.12.3",
+    "modmenu": ">=21.0.0"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.modrinth": "https://modrinth.com/mod/emberleaf",
+        "modmenu.github_releases": "https://github.com/ZKepler-1/Emberleaf/releases"
+      },
+      "update_checker": false
+    }
+  }
+}

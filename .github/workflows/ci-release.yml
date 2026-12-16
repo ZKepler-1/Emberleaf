@@ -1,0 +1,80 @@
+name: CI & Reproducible Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    name: Pure-Java 25 Multi-Loader Build & Verify (Fabric + NeoForge)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify zero native binaries tracked in Git
+        run: |
+          TRACKED=$(git ls-files '*.dll' '*.so' '*.dylib' '*.jnilib' '**/natives/**')
+          if [ -n "$TRACKED" ]; then
+            echo "ERROR: Native binary tracked in Git: $TRACKED"
+            exit 1
+          fi
+          echo "Verified: 100% Pure Java repository."
+
+      - name: Set up Eclipse Temurin JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit tests, dual-loader builds, and JAR isolation audit
+        run: |
+          chmod +x gradlew
+          ./gradlew clean :common:test :fabric:build :neoforge:build verifyReleaseJars --no-daemon --warning-mode all
+
+      - name: Display verified artifacts and SHA-256 checksums
+        run: |
+          ls -lh dist/
+          cat dist/SHA256SUMS.txt
+
+      - name: Generate GitHub Build Provenance Attestation (SLSA)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: "dist/emberleaf-*.jar"
+
+      - name: Upload release bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: emberleaf-release
+          path: dist/
+          if-no-files-found: error
+
+      - name: Publish GitHub Release on v* tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          PRERELEASE_FLAG=""
+          if echo "$TAG" | grep -qE -- '-(alpha|beta|rc)'; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+          gh release create "$TAG" dist/emberleaf-*.jar dist/SHA256SUMS.txt \
+            $PRERELEASE_FLAG \
+            --title "Emberleaf ${TAG} (MC 26.3)" \
+            --generate-notes || \
+          gh release upload "$TAG" dist/emberleaf-*.jar dist/SHA256SUMS.txt --clobber

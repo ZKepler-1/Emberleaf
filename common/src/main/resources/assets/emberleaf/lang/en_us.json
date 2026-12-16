@@ -1,0 +1,42 @@
+{
+  "key.category.emberleaf.main": "Emberleaf",
+  "key.emberleaf.compare": "Toggle Before/After Compare",
+  "key.emberleaf.config": "Open Emberleaf Config",
+
+  "emberleaf.preset.subtle_vanilla": "Subtle Vanilla+",
+  "emberleaf.preset.cinematic": "Cinematic",
+  "emberleaf.preset.low_end_potato": "Low-End Potato",
+  "emberleaf.preset.disabled": "Disabled",
+
+  "emberleaf.state.on": "ON",
+  "emberleaf.state.off": "OFF",
+
+  "emberleaf.config.title": "Emberleaf — Vanilla+ Ambience",
+  "emberleaf.config.subtitle": "Breathe life into Minecraft 26.3. Pay zero FPS.",
+  "emberleaf.config.section.presets": "Presets",
+  "emberleaf.config.section.modules": "Visual Modules & Auto-Governor",
+  "emberleaf.config.synergy.ferrum": "✓ Ferrum Hypernova detected — Synergy mode active (+CPU/GC headroom)",
+  "emberleaf.config.overlap.notice": "Visual overlap detected: %s",
+  "emberleaf.config.overlap.disable_leaves": "Mute Leaves",
+  "emberleaf.config.overlap.dismiss": "Hide",
+  "emberleaf.config.compare_emberleaf": "Preview: Emberleaf ON",
+  "emberleaf.config.compare_vanilla": "Preview: Vanilla (Before)",
+  "emberleaf.config.reset": "Reset Default",
+  "emberleaf.config.telemetry": "Particles: %s / %s  |  CPU: %s ms  |  Auto-Governor: %s%%",
+
+  "emberleaf.option.falling_leaves": "Falling Leaves & Wind",
+  "emberleaf.option.hearth_embers": "Hearth Embers",
+  "emberleaf.option.fireflies": "Living Fireflies",
+  "emberleaf.option.cave_motes": "Cave Motes & Spores",
+  "emberleaf.option.rain_ripples": "Rain Water Rings",
+  "emberleaf.option.waterfall_mist": "Waterfall Mist",
+  "emberleaf.option.snow_drift": "Snow Drift",
+  "emberleaf.option.auto_governor": "Auto-Governor",
+
+  "emberleaf.compare.on": "Emberleaf: ON (After)",
+  "emberleaf.compare.off": "Emberleaf: OFF (Vanilla Before)",
+
+  "emberleaf.command.preset_applied": "[Emberleaf] Preset applied: %s",
+  "emberleaf.command.reset": "[Emberleaf] Restored default preset (Subtle Vanilla+).",
+  "emberleaf.command.status": "[Emberleaf] Preset: %s | Active: %s/%s | CPU: %s ms | Governor: %s%% | Compare: %s | Ferrum Synergy: %s"
+}

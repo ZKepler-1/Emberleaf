@@ -1,0 +1,35 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/ZKepler-1/Emberleaf/issues"
+
+[[mods]]
+modId = "emberleaf"
+version = "${version}"
+displayName = "Emberleaf"
+displayURL = "https://modrinth.com/mod/emberleaf"
+iconFile = "assets/emberleaf/icon.png"
+authors = "Voidetas"
+description = '''
+Breathe life into Minecraft 26.3. Pay zero FPS.
+Zero-allocation Pure-Java 25 Vanilla+ ambience engine: dynamic falling leaves & global wind,
+hearth embers, reactive night fireflies, cave motes, rain water rings, waterfall mist, and snow drift.
+100% client-side, built natively for RenderPearl, Sodium, Iris Shaders, and Ferrum Hypernova.
+'''
+
+[[mixins]]
+config = "emberleaf.mixins.json"
+
+[[dependencies.emberleaf]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.3,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.emberleaf]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.3,26.4)"
+ordering = "NONE"
+side = "CLIENT"

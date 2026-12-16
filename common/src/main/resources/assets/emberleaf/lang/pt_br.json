@@ -1,0 +1,42 @@
+{
+  "key.category.emberleaf.main": "Emberleaf",
+  "key.emberleaf.compare": "Alternar Comparação Antes/Depois",
+  "key.emberleaf.config": "Abrir Configuração do Emberleaf",
+
+  "emberleaf.preset.subtle_vanilla": "Vanilla+ Sutil",
+  "emberleaf.preset.cinematic": "Cinematográfico",
+  "emberleaf.preset.low_end_potato": "PC Fraco (Potato)",
+  "emberleaf.preset.disabled": "Desativado",
+
+  "emberleaf.state.on": "LIGADO",
+  "emberleaf.state.off": "DESLIGADO",
+
+  "emberleaf.config.title": "Emberleaf — Ambientação Vanilla+",
+  "emberleaf.config.subtitle": "Dê vida ao Minecraft 26.3. Pague zero FPS.",
+  "emberleaf.config.section.presets": "Presets",
+  "emberleaf.config.section.modules": "Módulos Visuais e Auto-Governor",
+  "emberleaf.config.synergy.ferrum": "✓ Ferrum Hypernova detectado — Sinergia ativa (+margem de CPU/GC)",
+  "emberleaf.config.overlap.notice": "Sobreposição visual detectada: %s",
+  "emberleaf.config.overlap.disable_leaves": "Silenciar Folhas",
+  "emberleaf.config.overlap.dismiss": "Ocultar",
+  "emberleaf.config.compare_emberleaf": "Prévia: Emberleaf ON",
+  "emberleaf.config.compare_vanilla": "Prévia: Vanilla (Antes)",
+  "emberleaf.config.reset": "Restaurar Padrão",
+  "emberleaf.config.telemetry": "Partículas: %s / %s  |  CPU: %s ms  |  Auto-Governor: %s%%",
+
+  "emberleaf.option.falling_leaves": "Folhas Caindo e Vento",
+  "emberleaf.option.hearth_embers": "Brasas de Fogueira",
+  "emberleaf.option.fireflies": "Vaga-lumes Vivos",
+  "emberleaf.option.cave_motes": "Poeira e Esporos",
+  "emberleaf.option.rain_ripples": "Anéis de Chuva",
+  "emberleaf.option.waterfall_mist": "Névoa de Cachoeira",
+  "emberleaf.option.snow_drift": "Deriva de Neve",
+  "emberleaf.option.auto_governor": "Auto-Governor",
+
+  "emberleaf.compare.on": "Emberleaf: LIGADO (Depois)",
+  "emberleaf.compare.off": "Emberleaf: DESLIGADO (Vanilla Antes)",
+
+  "emberleaf.command.preset_applied": "[Emberleaf] Preset aplicado: %s",
+  "emberleaf.command.reset": "[Emberleaf] Preset padrão restaurado (Vanilla+ Sutil).",
+  "emberleaf.command.status": "[Emberleaf] Preset: %s | Ativas: %s/%s | CPU: %s ms | Governor: %s%% | Comparação: %s | Sinergia Ferrum: %s"
+}
