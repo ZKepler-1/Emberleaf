@@ -47,29 +47,33 @@ public final class GenerateGalleryAndBanner {
         ig.dispose();
         ImageIO.write(icon512, "PNG", galleryDir.resolve("icon_512x512.png").toFile());
 
-        // 3. Build 01_before_after_split_1080p.png (clean comparison visual)
-        BufferedImage split = buildSplitBase(beforeImg, afterImg, 960);
+        // 3. Build 01_before_after_split_1080p.png (clean comparison visual — same shaders on both sides)
+        BufferedImage split = buildSplitBase(beforeImg, afterImg, 720);
         Graphics2D sg = split.createGraphics();
         enableQuality(sg);
-        drawPill(sg, 44, 40, "BEFORE  ·  VANILLA", new Color(18, 22, 26, 195), new Color(165, 178, 188), Color.WHITE, 24);
-        drawPill(sg, 1920 - 44 - 370, 40, "AFTER  ·  EMBERLEAF", new Color(16, 44, 28, 210), new Color(98, 228, 138), new Color(255, 242, 198), 24);
+        drawPill(sg, 44, 40, "BEFORE  ·  SHADERS ONLY", new Color(18, 22, 26, 200), new Color(165, 178, 188), Color.WHITE, 24);
+        drawPill(sg, 1920 - 44 - 375, 40, "AFTER  ·  + EMBERLEAF", new Color(16, 44, 28, 215), new Color(98, 228, 138), new Color(255, 242, 198), 24);
         sg.dispose();
         ImageIO.write(split, "PNG", galleryDir.resolve("01_before_after_split_1080p.png").toFile());
 
         // 4. Build 00_featured_banner_1920x1080.png (High-CTR Featured Banner)
-        BufferedImage banner = buildSplitBase(beforeImg, afterImg, 880, 200, 836);
+        // Lift shadows gently on the twilight scene so cherry petals, falling leaves, embers & fireflies pop even in thumbnails
+        BufferedImage beforeLifted = liftSceneVisibility(beforeImg, 1.18f, 10);
+        BufferedImage afterLifted = liftSceneVisibility(afterImg, 1.18f, 10);
+        int bannerSplitX = 680;
+        BufferedImage banner = buildSplitBase(beforeLifted, afterLifted, bannerSplitX, 200, 836);
         Graphics2D g = banner.createGraphics();
         enableQuality(g);
 
         // Top & bottom subtle cinematic vignette gradients for crisp readability
-        g.setPaint(new GradientPaint(0, 0, new Color(8, 14, 12, 222), 0, 260, new Color(8, 14, 12, 0)));
-        g.fillRect(0, 0, 1920, 260);
-        g.setPaint(new GradientPaint(0, 770, new Color(8, 14, 12, 0), 0, 1080, new Color(8, 14, 12, 236)));
-        g.fillRect(0, 770, 1920, 310);
+        g.setPaint(new GradientPaint(0, 0, new Color(8, 13, 24, 226), 0, 255, new Color(8, 13, 24, 0)));
+        g.fillRect(0, 0, 1920, 255);
+        g.setPaint(new GradientPaint(0, 775, new Color(8, 13, 24, 0), 0, 1080, new Color(8, 13, 24, 238)));
+        g.fillRect(0, 775, 1920, 305);
 
-        // Side labels along the split line
-        drawPill(g, 56, 250, "VANILLA", new Color(16, 20, 24, 195), new Color(160, 172, 182), new Color(228, 234, 240), 22);
-        drawPill(g, 880 + 28, 250, "EMBERLEAF  +  IRIS SHADERS", new Color(18, 46, 30, 210), new Color(102, 232, 144), new Color(255, 239, 186), 22);
+        // Transparent side labels along the split line (same Iris Shaders on both sides)
+        drawPill(g, 56, 242, "BEFORE  ·  SHADERS ONLY", new Color(14, 20, 34, 205), new Color(156, 172, 194), new Color(232, 238, 246), 21);
+        drawPill(g, bannerSplitX + 26, 242, "AFTER  ·  + EMBERLEAF", new Color(16, 44, 28, 215), new Color(102, 232, 144), new Color(255, 240, 190), 21);
 
         // Emblem + Brand Headline top-left
         g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
@@ -100,7 +104,7 @@ public final class GenerateGalleryAndBanner {
         int gap = 32;
         int startX = 56;
         drawMetricCard(g, startX, cardY, cardW, cardH, "0 BYTES / FRAME", "Zero-Alloc SoA Engine", "Verified in 5,000-frame soak test", new Color(124, 242, 165));
-        drawMetricCard(g, startX + (cardW + gap), cardY, cardW, cardH, "0.01 ms CPU", "< 1% FPS Impact at 1080p", "Auto-Governor safe on -Xmx2G", new Color(255, 206, 102));
+        drawMetricCard(g, startX + (cardW + gap), cardY, cardW, cardH, "0.01–0.03 ms CPU", "< 1% FPS Impact at 1080p", "Vanilla & Iris Shaders · -Xmx2G safe", new Color(255, 206, 102));
         drawMetricCard(g, startX + (cardW + gap) * 2, cardY, cardW, cardH, "5 VANILLA+ MODULES", "Leaves · Embers · Fireflies", "Rain Rings · Waterfall Mist · Snow", new Color(116, 224, 255));
         drawMetricCard(g, startX + (cardW + gap) * 3, cardY, cardW, cardH, "SODIUM + IRIS READY", "Native RenderPearl Batching", "Zero shader artifacts · Ferrum Synergy", new Color(255, 166, 202));
 
@@ -164,9 +168,9 @@ public final class GenerateGalleryAndBanner {
         g.setColor(accent);
         g.fillRoundRect(x + 18, y + 14, 52, 5, 4, 4);
 
-        g.setFont(new Font("Segoe UI", Font.BOLD, 34));
+        g.setFont(new Font("Segoe UI", Font.BOLD, 32));
         g.setColor(accent);
-        g.drawString(big, x + 20, y + 58);
+        g.drawString(big, x + 20, y + 57);
 
         g.setFont(new Font("Segoe UI", Font.BOLD, 21));
         g.setColor(Color.WHITE);
@@ -175,6 +179,23 @@ public final class GenerateGalleryAndBanner {
         g.setFont(new Font("Segoe UI", Font.PLAIN, 17));
         g.setColor(new Color(188, 206, 198));
         g.drawString(sub, x + 20, y + 112);
+    }
+
+    private static BufferedImage liftSceneVisibility(BufferedImage src, float gain, int offset) {
+        int w = src.getWidth();
+        int h = src.getHeight();
+        BufferedImage dst = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                int argb = src.getRGB(x, y);
+                int a = (argb >>> 24) & 0xFF;
+                int r = Math.min(255, Math.round(((argb >>> 16) & 0xFF) * gain) + offset);
+                int g = Math.min(255, Math.round(((argb >>> 8) & 0xFF) * gain) + offset);
+                int b = Math.min(255, Math.round((argb & 0xFF) * gain) + offset);
+                dst.setRGB(x, y, (a << 24) | (r << 16) | (g << 8) | b);
+            }
+        }
+        return dst;
     }
 
     private static void enableQuality(Graphics2D g) {

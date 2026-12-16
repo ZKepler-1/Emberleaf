@@ -228,43 +228,49 @@ public final class GenerateEmberleafAssets {
     }
 
     private static void writeIcon(Path path, int scale) throws IOException {
-        // 16x16 crisp Vanilla+ emblem: twilight forest backdrop, emerald leaf, glowing golden ember & 2 firefly specks
+        // 16x16 crisp Vanilla+ emblem:
+        // Deep night-blue backdrop (#0E1525 / #080D18 border) for high contrast at 48x48,
+        // emerald leaf with subtle dark outline, glowing ember tip (#FF6A1A -> #FFD166 -> #FFF6CE)
+        // at upper-right, and 4 floating spark/firefly pixels around it. Zero text.
         String[] design = {
                 "0000000000000000",
                 "0111111111111110",
-                "0111111111221110",
-                "0119111122332110",
-                "0111111234432110",
-                "0111112344532110",
-                "0111123456752110",
-                "0111234568863110",
-                "0111234568753110",
-                "0111234456642110",
-                "0111123444321110",
-                "0111122333211910",
-                "0111221111111110",
-                "0112211111111110",
+                "011111111112B110",
+                "011C11112268A210",
+                "0111112235678210",
+                "0111123445662110",
+                "0111234543521190",
+                "0112345434211110",
+                "0112344342111110",
+                "0112334321111C10",
+                "0111233211111110",
+                "0111222111111110",
+                "0112321111911110",
+                "0123211111111110",
                 "0111111111111110",
                 "0000000000000000"
-        };
-        int[] palette = {
-                0xFF0E1714, // 0: deep border
-                0xFF162620, // 1: twilight forest backdrop
-                0xFF285E3B, // 2: deep leaf shadow
-                0xFF3E8C4E, // 3: mid leaf green
-                0xFF63B860, // 4: bright leaf highlight
-                0xFFCC4A14, // 5: ember outer glow
-                0xFFFF8C24, // 6: warm ember mid
-                0xFFFFCC4D, // 7: ember gold
-                0xFFFFF7CC, // 8: ember hot core
-                0xFFE4FF88  // 9: distant firefly spark
         };
         int w = 16 * scale;
         int h = 16 * scale;
         BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
         for (int gy = 0; gy < 16; gy++) {
             for (int gx = 0; gx < 16; gx++) {
-                int c = palette[design[gy].charAt(gx) - '0'];
+                int c = switch (design[gy].charAt(gx)) {
+                    case '0' -> 0xFF080D18; // outer night-blue border
+                    case '1' -> 0xFF0E1525; // deep night-blue backdrop
+                    case '2' -> 0xFF0B2219; // subtle dark leaf outline
+                    case '3' -> 0xFF246E3C; // deep emerald shadow
+                    case '4' -> 0xFF3EA854; // vibrant leaf mid green
+                    case '5' -> 0xFF72DA6E; // crisp leaf highlight
+                    case '6' -> 0xFFFF6A1A; // warm ember edge
+                    case '7' -> 0xFFFFA834; // bright ember orange-gold
+                    case '8' -> 0xFFFFD166; // golden ember glow
+                    case 'A' -> 0xFFFFF6CE; // incandescent tip core
+                    case 'B' -> 0xFFFF9638; // floating hot spark near tip
+                    case '9' -> 0xFFFFB84D; // floating ember spark
+                    case 'C' -> 0xFFE8FF7A; // floating firefly spark
+                    default -> 0xFF0E1525;
+                };
                 for (int dy = 0; dy < scale; dy++) {
                     for (int dx = 0; dx < scale; dx++) {
                         img.setRGB(gx * scale + dx, gy * scale + dy, c);
